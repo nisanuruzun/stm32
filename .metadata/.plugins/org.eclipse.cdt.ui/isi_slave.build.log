@@ -1,0 +1,10 @@
+15:42:55 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-size  isi_slave.elf 
+   text	   data	    bss	    dec	    hex	filename
+  17936	    116	   2156	  20208	   4ef0	isi_slave.elf
+Finished building: default.size.stdout
+ 
+
+15:42:55 Build Finished. 0 errors, 0 warnings. (took 200ms)
+

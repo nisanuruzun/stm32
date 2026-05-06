@@ -1,0 +1,10 @@
+15:42:55 **** Incremental Build of configuration Debug for project led_yakma ****
+make -j16 all 
+arm-none-eabi-size  led_yakma.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5672	     12	   1572	   7256	   1c58	led_yakma.elf
+Finished building: default.size.stdout
+ 
+
+15:42:56 Build Finished. 0 errors, 0 warnings. (took 200ms)
+

@@ -1,0 +1,142 @@
+#include "main.h"
+#include <stdio.h>
+
+/* --- Değişkenler ve Struct Yapısı --- */
+I2C_HandleTypeDef hi2c1;
+TIM_HandleTypeDef htim2;
+UART_HandleTypeDef huart2;
+
+typedef struct {
+    float temp1;
+    float temp2;
+    float temp3;
+} __attribute__((packed)) I2C_Data_Packet;
+
+volatile I2C_Data_Packet sensor_payload;
+
+uint8_t S1_ID[8] = {0x28, 0x86, 0x84, 0x37, 0x00, 0x00, 0x00, 0x5C};
+uint8_t S2_ID[8] = {0x28, 0xCC, 0x48, 0x38, 0x00, 0x00, 0x00, 0x7F};
+uint8_t S3_ID[8] = {0x28, 0xE7, 0xB4, 0x36, 0x00, 0x00, 0x00, 0xA3};
+
+/* --- Fonksiyon Prototipleri (Burada olmak zorundalar) --- */
+void SystemClock_Config(void);
+void MX_GPIO_Init(void);
+void MX_I2C1_Init(void);
+void MX_TIM2_Init(void);
+void MX_USART2_UART_Init(void);
+void delay_us (uint16_t us);
+uint8_t DS18B20_Start (void);
+void DS18B20_Write (uint8_t data);
+uint8_t DS18B20_Read (void);
+void DS18B20_Config9Bit(void);
+float DS18B20_Read_By_ID(uint8_t *ID);
+
+/* --- DS18B20 Fonksiyon Gövdeleri --- */
+void delay_us (uint16_t us) { __HAL_TIM_SET_COUNTER(&htim2, 0); while (__HAL_TIM_GET_COUNTER(&htim2) < us); }
+void DS18B20_Config9Bit(void) { if (DS18B20_Start()) { DS18B20_Write(0xCC); DS18B20_Write(0x4E); DS18B20_Write(0x00); DS18B20_Write(0x00); DS18B20_Write(0x1F); } }
+uint8_t DS18B20_Start (void) { uint8_t Res = 0; HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0, 0); delay_us(480); HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0, 1); delay_us(80); if (!(HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0))) Res = 1; delay_us(400); return Res; }
+void DS18B20_Write (uint8_t data) { for (int i=0; i<8; i++) { if ((data & (1<<i)) != 0) { HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0, 0); delay_us(1); HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0, 1); delay_us(60); } else { HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0, 0); delay_us(60); HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0, 1); } } }
+uint8_t DS18B20_Read (void) { uint8_t val = 0; for (int i=0; i<8; i++) { HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0, 0); delay_us(2); HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0, 1); delay_us(10); if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0)) val |= (1<<i); delay_us(50); } return val; }
+float DS18B20_Read_By_ID(uint8_t *ID) { uint8_t b1, b2; if (DS18B20_Start()) { DS18B20_Write(0x55); for (int i=0; i<8; i++) DS18B20_Write(ID[i]); DS18B20_Write(0xBE); b1 = DS18B20_Read(); b2 = DS18B20_Read(); return (float)((int16_t)(b2 << 8) | b1) / 16.0; } return -99.0; }
+
+/* --- MAIN --- */
+int main(void)
+{
+  HAL_Init();
+  SystemClock_Config();
+  MX_GPIO_Init();
+  MX_I2C1_Init();
+  MX_TIM2_Init();
+  MX_USART2_UART_Init();
+
+  HAL_TIM_Base_Start(&htim2);
+  DS18B20_Config9Bit();
+
+  while (1)
+  {
+    // Kalp Atışı: LD2 ve harici LED için
+    HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
+
+    // 1. Sensör Okuma
+    DS18B20_Start();
+    DS18B20_Write(0xCC);
+    DS18B20_Write(0x44);
+    HAL_Delay(100);
+
+    sensor_payload.temp1 = DS18B20_Read_By_ID(S1_ID);
+    sensor_payload.temp2 = DS18B20_Read_By_ID(S2_ID);
+    sensor_payload.temp3 = DS18B20_Read_By_ID(S3_ID);
+
+    // 2. I2C Kesme Gönderimi (Master isteyince gider)
+    HAL_I2C_Slave_Transmit_IT(&hi2c1, (uint8_t*)&sensor_payload, sizeof(sensor_payload));
+
+    HAL_Delay(400);
+  }
+}
+
+/* --- Donanım Kurulumları --- */
+void SystemClock_Config(void) {
+  RCC_OscInitTypeDef RCC_OscInitStruct = {0};
+  RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+  __HAL_RCC_PWR_CLK_ENABLE();
+  __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE2);
+  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI;
+  RCC_OscInitStruct.HSIState = RCC_HSI_ON;
+  RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
+  RCC_OscInitStruct.PLL.PLLState = RCC_PLL_NONE;
+  HAL_RCC_OscConfig(&RCC_OscInitStruct);
+  RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK|RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
+  RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_HSI;
+  RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
+  RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV1;
+  RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
+  HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_0);
+}
+
+void MX_I2C1_Init(void) {
+  hi2c1.Instance = I2C1;
+  hi2c1.Init.ClockSpeed = 100000;
+  hi2c1.Init.DutyCycle = I2C_DUTYCYCLE_2;
+  hi2c1.Init.OwnAddress1 = 16;
+  hi2c1.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
+  hi2c1.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
+  hi2c1.Init.OwnAddress2 = 0;
+  hi2c1.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
+  hi2c1.Init.NoStretchMode = I2C_NOSTRETCH_ENABLE;
+  HAL_I2C_Init(&hi2c1);
+}
+
+void MX_TIM2_Init(void) {
+  TIM_ClockConfigTypeDef sClockSourceConfig = {0};
+  htim2.Instance = TIM2;
+  htim2.Init.Prescaler = 15;
+  htim2.Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim2.Init.Period = 65535;
+  HAL_TIM_Base_Init(&htim2);
+  sClockSourceConfig.ClockSource = TIM_CLOCKSOURCE_INTERNAL;
+  HAL_TIM_ConfigClockSource(&htim2, &sClockSourceConfig);
+}
+
+void MX_USART2_UART_Init(void) {
+  huart2.Instance = USART2;
+  huart2.Init.BaudRate = 115200;
+  huart2.Init.Mode = UART_MODE_TX_RX;
+  HAL_UART_Init(&huart2);
+}
+
+void MX_GPIO_Init(void) {
+  GPIO_InitTypeDef GPIO_InitStruct = {0};
+  __HAL_RCC_GPIOA_CLK_ENABLE();
+  __HAL_RCC_GPIOB_CLK_ENABLE();
+  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0|GPIO_PIN_5, GPIO_PIN_RESET);
+  GPIO_InitStruct.Pin = GPIO_PIN_0;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_OD;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+  GPIO_InitStruct.Pin = GPIO_PIN_5;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+}
+
+void Error_Handler(void) { __disable_irq(); while (1); }

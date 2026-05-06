@@ -1,0 +1,10 @@
+20:33:59 **** Incremental Build of configuration Debug for project stmkartiyeni ****
+make -j16 all 
+arm-none-eabi-size  stmkartiyeni.elf 
+   text	   data	    bss	    dec	    hex	filename
+  10360	     16	   1672	  12048	   2f10	stmkartiyeni.elf
+Finished building: default.size.stdout
+ 
+
+20:34:00 Build Finished. 0 errors, 0 warnings. (took 209ms)
+

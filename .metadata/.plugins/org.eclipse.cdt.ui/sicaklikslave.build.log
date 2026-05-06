@@ -1,0 +1,10 @@
+21:59:58 **** Incremental Build of configuration Debug for project sicaklikslave ****
+make -j16 all 
+arm-none-eabi-size  sicaklikslave.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5616	     12	   1572	   7200	   1c20	sicaklikslave.elf
+Finished building: default.size.stdout
+ 
+
+21:59:58 Build Finished. 0 errors, 0 warnings. (took 209ms)
+

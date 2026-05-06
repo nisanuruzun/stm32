@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="org.eclipse.ui.texteditor.FindReplaceDialog">
+		<item key="selection" value="/* USER CODE BEGIN I2C1_Init 0 */"/>
+		<item key="wrap" value="true"/>
+		<item key="casesensitive" value="false"/>
+		<item key="wholeword" value="false"/>
+		<item key="incremental" value="false"/>
+		<item key="isRegEx" value="false"/>
+		<list key="findhistory">
+			<item value="/* USER CODE BEGIN I2C1_Init 0 */"/>
+			<item value="X_GPIO_Init"/>
+			<item value="static void MX_GPIO_Init(void)&#x0A;"/>
+			<item value="static void MX_GPIO_Init(void)&#x0A;{&#x0A; "/>
+			<item value="static void MX_GPIO_Init(void)&#x0A;{&#x0A;  GPIO_InitTypeDef GPIO_InitStruct = {0};&#x0A;&#x0A;  /* Port saatlerini aktif et */&#x0A;  __HAL_RCC_GPIOC_CLK_ENABLE();&#x0A;  __HAL_RCC_GPIOA_CLK_ENABLE();&#x0A;&#x0A;  /* PC13 Pinini Çıkış Olarak Ayarla */&#x0A;  HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_RESET); // Başlangıçta yak/söndür&#x0A;  &#x0A;  GPIO_InitStruct.Pin = GPIO_PIN_13;&#x0A;  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;&#x0A;  GPIO_InitStruct.Pull = GPIO_NOPULL;&#x0A;  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;&#x0A;  HAL_GPIO_Init(GPIOC, &amp;GPIO_InitStruct);&#x0A;}"/>
+			<item value="55"/>
+			<item value="GPIO_PIN"/>
+			<item value="GPIO"/>
+			<item value="while"/>
+			<item value="trnas"/>
+			<item value="TRANSMIT"/>
+			<item value="TRANSMİT"/>
+			<item value="HAL"/>
+			<item value="trans"/>
+			<item value="uint8_t DS18B20_Read (void) {"/>
+		</list>
+		<list key="replacehistory">
+		</list>
+	</section>
+	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">
+		<item key="DIALOG_X_ORIGIN" value="1297"/>
+		<item key="DIALOG_Y_ORIGIN" value="223"/>
+		<item key="DIALOG_WIDTH" value="414"/>
+		<item key="DIALOG_HEIGHT" value="454"/>
+		<item key="DIALOG_FONT_NAME" value="1|Segoe UI|9.0|0|WINDOWS|1|-15|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+	</section>
+</section>

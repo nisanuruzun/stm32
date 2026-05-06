@@ -1,0 +1,10 @@
+15:43:18 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15268	     92	   2196	  17556	   4494	master_3.elf
+Finished building: default.size.stdout
+ 
+
+15:43:18 Build Finished. 0 errors, 0 warnings. (took 197ms)
+

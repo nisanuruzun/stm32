@@ -1,0 +1,16 @@
+17:56:48 **** Incremental Build of configuration Debug for project led ****
+make -j16 all 
+arm-none-eabi-gcc -o "led.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\pc\STM32CubeIDE\workspace_1.16.1\led\STM32F411CEUX_FLASH.ld" --specs=nosys.specs -Wl,-Map="led.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: led.elf
+ 
+arm-none-eabi-size  led.elf 
+arm-none-eabi-objdump -h -S led.elf  > "led.list"
+   text	   data	    bss	    dec	    hex	filename
+   5672	     12	   1572	   7256	   1c58	led.elf
+Finished building: default.size.stdout
+ 
+Finished building: led.list
+ 
+
+17:56:49 Build Finished. 0 errors, 0 warnings. (took 1s.686ms)
+

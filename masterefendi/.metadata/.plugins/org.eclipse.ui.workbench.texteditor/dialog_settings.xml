@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="org.eclipse.ui.texteditor.FindReplaceDialog">
+		<item key="selection" value="BEGIN 4"/>
+		<item key="wrap" value="true"/>
+		<item key="casesensitive" value="false"/>
+		<item key="wholeword" value="false"/>
+		<item key="incremental" value="false"/>
+		<item key="isRegEx" value="false"/>
+		<list key="findhistory">
+			<item value="begin 4"/>
+			<item value="0x44"/>
+			<item value="ox44"/>
+			<item value="0x4E"/>
+			<item value="hi2c1.Init.ClockSpeed = 400000; // BNO055 Hızlı Mod (400kHz)"/>
+			<item value="BNO055_ReadAll_Live();"/>
+			<item value="MX_I2C2_Init();"/>
+			<item value="int16_t raw3 = (int16_t)((buf[6] &lt;&lt; 8) | buf[7]);"/>
+			<item value="raw"/>
+			<item value="live_temp"/>
+			<item value="live_temp1"/>
+		</list>
+		<list key="replacehistory">
+		</list>
+	</section>
+	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">
+		<item key="DIALOG_X_ORIGIN" value="1076"/>
+		<item key="DIALOG_Y_ORIGIN" value="187"/>
+		<item key="DIALOG_WIDTH" value="414"/>
+		<item key="DIALOG_HEIGHT" value="463"/>
+		<item key="DIALOG_FONT_NAME" value="1|Segoe UI|9.0|0|WINDOWS|1|-15|0|0|0|400|0|0|0|1|0|0|5|0|Segoe UI"/>
+	</section>
+</section>

@@ -1,0 +1,1618 @@
+14:22:59 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15080	     92	   2172	  17344	   43c0	master_3.elf
+Finished building: default.size.stdout
+ 
+14:23:10 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15080	     92	   2172	  17344	   43c0	master_3.elf
+Finished building: default.size.stdout
+ 
+14:23:34 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15080	     92	   2172	  17344	   43c0	master_3.elf
+Finished building: default.size.stdout
+ 
+14:26:59 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-size  isi_slave.elf 
+   text	   data	    bss	    dec	    hex	filename
+  17268	    116	   2156	  19540	   4c54	isi_slave.elf
+Finished building: default.size.stdout
+ 
+14:26:59 **** Incremental Build of configuration Debug for project led_yakma ****
+make -j16 all 
+arm-none-eabi-size  led_yakma.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5672	     12	   1572	   7256	   1c58	led_yakma.elf
+Finished building: default.size.stdout
+ 
+14:26:59 **** Incremental Build of configuration Debug for project master ****
+make -j16 all 
+arm-none-eabi-size  master.elf 
+   text	   data	    bss	    dec	    hex	filename
+  21548	     92	   2172	  23812	   5d04	master.elf
+Finished building: default.size.stdout
+ 
+14:27:00 **** Incremental Build of configuration Debug for project master_2 ****
+make -j16 all 
+arm-none-eabi-size  master_2.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15132	     92	   2172	  17396	   43f4	master_2.elf
+Finished building: default.size.stdout
+ 
+14:27:00 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:130:19: warning: implicit declaration of function 'sprintf' [-Wimplicit-function-declaration]
+  130 |                   sprintf(uart_buf, "OK - T1:%.2f T2:%.2f T3:%.2f\r\n",
+      |                   ^~~~~~~
+../Core/Src/main.c:21:1: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+   20 | #include "main.h"
+  +++ |+#include <stdio.h>
+   21 | 
+../Core/Src/main.c:130:19: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  130 |                   sprintf(uart_buf, "OK - T1:%.2f T2:%.2f T3:%.2f\r\n",
+      |                   ^~~~~~~
+../Core/Src/main.c:130:19: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+../Core/Src/main.c:133:19: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  133 |                   sprintf(uart_buf, "Hata! Kod:%d (1:Err, 2:Busy)\r\n", i2c_status);
+      |                   ^~~~~~~
+../Core/Src/main.c:133:19: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+../Core/Src/main.c:136:62: warning: implicit declaration of function 'strlen' [-Wimplicit-function-declaration]
+  136 |               HAL_UART_Transmit(&huart2, (uint8_t*)uart_buf, strlen(uart_buf), 100);
+      |                                                              ^~~~~~
+../Core/Src/main.c:21:1: note: include '<string.h>' or provide a declaration of 'strlen'
+   20 | #include "main.h"
+  +++ |+#include <string.h>
+   21 | 
+../Core/Src/main.c:136:62: warning: incompatible implicit declaration of built-in function 'strlen' [-Wbuiltin-declaration-mismatch]
+  136 |               HAL_UART_Transmit(&huart2, (uint8_t*)uart_buf, strlen(uart_buf), 100);
+      |                                                              ^~~~~~
+../Core/Src/main.c:136:62: note: include '<string.h>' or provide a declaration of 'strlen'
+arm-none-eabi-gcc -o "master_3.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\pc\STM32CubeIDE\workspace_1.16.1\master_3\STM32F411RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="master_3.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: master_3.elf
+ 
+arm-none-eabi-size  master_3.elf 
+arm-none-eabi-objdump -h -S master_3.elf  > "master_3.list"
+   text	   data	    bss	    dec	    hex	filename
+  15084	     96	   2168	  17348	   43c4	master_3.elf
+Finished building: default.size.stdout
+ 
+Finished building: master_3.list
+ 
+14:27:06 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15084	     96	   2168	  17348	   43c4	master_3.elf
+Finished building: default.size.stdout
+ 
+14:27:16 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15084	     96	   2168	  17348	   43c4	master_3.elf
+Finished building: default.size.stdout
+ 
+14:29:30 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15084	     96	   2168	  17348	   43c4	master_3.elf
+Finished building: default.size.stdout
+ 
+14:30:37 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15084	     96	   2168	  17348	   43c4	master_3.elf
+Finished building: default.size.stdout
+ 
+14:31:06 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15084	     96	   2168	  17348	   43c4	master_3.elf
+Finished building: default.size.stdout
+ 
+14:32:34 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15084	     96	   2168	  17348	   43c4	master_3.elf
+Finished building: default.size.stdout
+ 
+14:33:31 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15084	     96	   2168	  17348	   43c4	master_3.elf
+Finished building: default.size.stdout
+ 
+14:35:00 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-size  isi_slave.elf 
+   text	   data	    bss	    dec	    hex	filename
+  17268	    116	   2156	  19540	   4c54	isi_slave.elf
+Finished building: default.size.stdout
+ 
+14:40:17 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-size  isi_slave.elf 
+   text	   data	    bss	    dec	    hex	filename
+  17268	    116	   2156	  19540	   4c54	isi_slave.elf
+Finished building: default.size.stdout
+ 
+14:40:45 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15084	     96	   2168	  17348	   43c4	master_3.elf
+Finished building: default.size.stdout
+ 
+14:54:53 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/stm32f4xx_hal_msp.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/stm32f4xx_hal_msp.d" -MT"Core/Src/stm32f4xx_hal_msp.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/stm32f4xx_hal_msp.o"
+arm-none-eabi-gcc "../Core/Src/stm32f4xx_it.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/stm32f4xx_it.d" -MT"Core/Src/stm32f4xx_it.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/stm32f4xx_it.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:149:25: warning: implicit declaration of function 'sprintf' [-Wimplicit-function-declaration]
+  149 |               int len = sprintf(msg, "T1:%.2f T2:%.2f T3:%.2f\r\n", T1, T2, T3);
+      |                         ^~~~~~~
+../Core/Src/main.c:21:1: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+   20 | #include "main.h"
+  +++ |+#include <stdio.h>
+   21 | 
+../Core/Src/main.c:149:25: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  149 |               int len = sprintf(msg, "T1:%.2f T2:%.2f T3:%.2f\r\n", T1, T2, T3);
+      |                         ^~~~~~~
+../Core/Src/main.c:149:25: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+arm-none-eabi-gcc -o "isi_slave.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\pc\STM32CubeIDE\workspace_1.16.1\isi_slave\STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="isi_slave.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: isi_slave.elf
+ 
+arm-none-eabi-size  isi_slave.elf 
+arm-none-eabi-objdump -h -S isi_slave.elf  > "isi_slave.list"
+   text	   data	    bss	    dec	    hex	filename
+  24036	    116	   2156	  26308	   66c4	isi_slave.elf
+Finished building: default.size.stdout
+ 
+Finished building: isi_slave.list
+ 
+14:54:55 **** Incremental Build of configuration Debug for project led_yakma ****
+make -j16 all 
+arm-none-eabi-size  led_yakma.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5672	     12	   1572	   7256	   1c58	led_yakma.elf
+Finished building: default.size.stdout
+ 
+14:54:55 **** Incremental Build of configuration Debug for project master ****
+make -j16 all 
+arm-none-eabi-size  master.elf 
+   text	   data	    bss	    dec	    hex	filename
+  21548	     92	   2172	  23812	   5d04	master.elf
+Finished building: default.size.stdout
+ 
+14:54:56 **** Incremental Build of configuration Debug for project master_2 ****
+make -j16 all 
+arm-none-eabi-size  master_2.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15132	     92	   2172	  17396	   43f4	master_2.elf
+Finished building: default.size.stdout
+ 
+14:54:56 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15084	     96	   2168	  17348	   43c4	master_3.elf
+Finished building: default.size.stdout
+ 
+14:55:44 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-size  isi_slave.elf 
+   text	   data	    bss	    dec	    hex	filename
+  24036	    116	   2156	  26308	   66c4	isi_slave.elf
+Finished building: default.size.stdout
+ 
+14:55:55 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-size  isi_slave.elf 
+   text	   data	    bss	    dec	    hex	filename
+  24036	    116	   2156	  26308	   66c4	isi_slave.elf
+Finished building: default.size.stdout
+ 
+14:57:21 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-size  isi_slave.elf 
+   text	   data	    bss	    dec	    hex	filename
+  24036	    116	   2156	  26308	   66c4	isi_slave.elf
+Finished building: default.size.stdout
+ 
+14:57:21 **** Incremental Build of configuration Debug for project led_yakma ****
+make -j16 all 
+arm-none-eabi-size  led_yakma.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5672	     12	   1572	   7256	   1c58	led_yakma.elf
+Finished building: default.size.stdout
+ 
+14:57:21 **** Incremental Build of configuration Debug for project master ****
+make -j16 all 
+arm-none-eabi-size  master.elf 
+   text	   data	    bss	    dec	    hex	filename
+  21548	     92	   2172	  23812	   5d04	master.elf
+Finished building: default.size.stdout
+ 
+14:57:21 **** Incremental Build of configuration Debug for project master_2 ****
+make -j16 all 
+arm-none-eabi-size  master_2.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15132	     92	   2172	  17396	   43f4	master_2.elf
+Finished building: default.size.stdout
+ 
+14:57:22 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:131:19: warning: implicit declaration of function 'sprintf' [-Wimplicit-function-declaration]
+  131 |                   sprintf(uart_buf, "MASTER ALINDI -> S1:%.2f C | S2:%.2f C | S3:%.2f C\r\n",
+      |                   ^~~~~~~
+../Core/Src/main.c:21:1: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+   20 | #include "main.h"
+  +++ |+#include <stdio.h>
+   21 | 
+../Core/Src/main.c:131:19: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  131 |                   sprintf(uart_buf, "MASTER ALINDI -> S1:%.2f C | S2:%.2f C | S3:%.2f C\r\n",
+      |                   ^~~~~~~
+../Core/Src/main.c:131:19: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+../Core/Src/main.c:136:19: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  136 |                   sprintf(uart_buf, "Hat Mesgul! Kabloları kontrol et.\r\n");
+      |                   ^~~~~~~
+../Core/Src/main.c:136:19: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+../Core/Src/main.c:140:19: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  140 |                   sprintf(uart_buf, "I2C Hatasi! Kod: %d\r\n", i2c_status);
+      |                   ^~~~~~~
+../Core/Src/main.c:140:19: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+../Core/Src/main.c:143:62: warning: implicit declaration of function 'strlen' [-Wimplicit-function-declaration]
+  143 |               HAL_UART_Transmit(&huart2, (uint8_t*)uart_buf, strlen(uart_buf), 100);
+      |                                                              ^~~~~~
+../Core/Src/main.c:21:1: note: include '<string.h>' or provide a declaration of 'strlen'
+   20 | #include "main.h"
+  +++ |+#include <string.h>
+   21 | 
+../Core/Src/main.c:143:62: warning: incompatible implicit declaration of built-in function 'strlen' [-Wbuiltin-declaration-mismatch]
+  143 |               HAL_UART_Transmit(&huart2, (uint8_t*)uart_buf, strlen(uart_buf), 100);
+      |                                                              ^~~~~~
+../Core/Src/main.c:143:62: note: include '<string.h>' or provide a declaration of 'strlen'
+arm-none-eabi-gcc -o "master_3.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\pc\STM32CubeIDE\workspace_1.16.1\master_3\STM32F411RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="master_3.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: master_3.elf
+ 
+arm-none-eabi-size  master_3.elf 
+arm-none-eabi-objdump -h -S master_3.elf  > "master_3.list"
+   text	   data	    bss	    dec	    hex	filename
+  15156	     92	   2196	  17444	   4424	master_3.elf
+Finished building: default.size.stdout
+ 
+Finished building: master_3.list
+ 
+14:59:30 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15156	     92	   2196	  17444	   4424	master_3.elf
+Finished building: default.size.stdout
+ 
+14:59:48 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15156	     92	   2196	  17444	   4424	master_3.elf
+Finished building: default.size.stdout
+ 
+15:01:47 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:157:25: warning: implicit declaration of function 'sprintf' [-Wimplicit-function-declaration]
+  157 |               int len = sprintf(msg, "Slave Okunan -> T1:%.2f T2:%.2f T3:%.2f\r\n", T1, T2, T3);
+      |                         ^~~~~~~
+../Core/Src/main.c:21:1: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+   20 | #include "main.h"
+  +++ |+#include <stdio.h>
+   21 | 
+../Core/Src/main.c:157:25: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  157 |               int len = sprintf(msg, "Slave Okunan -> T1:%.2f T2:%.2f T3:%.2f\r\n", T1, T2, T3);
+      |                         ^~~~~~~
+../Core/Src/main.c:157:25: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+arm-none-eabi-gcc -o "isi_slave.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\pc\STM32CubeIDE\workspace_1.16.1\isi_slave\STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="isi_slave.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: isi_slave.elf
+ 
+arm-none-eabi-size  isi_slave.elf 
+arm-none-eabi-objdump -h -S isi_slave.elf  > "isi_slave.list"
+   text	   data	    bss	    dec	    hex	filename
+  24056	    116	   2156	  26328	   66d8	isi_slave.elf
+Finished building: default.size.stdout
+ 
+Finished building: isi_slave.list
+ 
+15:01:49 **** Incremental Build of configuration Debug for project led_yakma ****
+make -j16 all 
+arm-none-eabi-size  led_yakma.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5672	     12	   1572	   7256	   1c58	led_yakma.elf
+Finished building: default.size.stdout
+ 
+15:01:49 **** Incremental Build of configuration Debug for project master ****
+make -j16 all 
+arm-none-eabi-size  master.elf 
+   text	   data	    bss	    dec	    hex	filename
+  21548	     92	   2172	  23812	   5d04	master.elf
+Finished building: default.size.stdout
+ 
+15:01:49 **** Incremental Build of configuration Debug for project master_2 ****
+make -j16 all 
+arm-none-eabi-size  master_2.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15132	     92	   2172	  17396	   43f4	master_2.elf
+Finished building: default.size.stdout
+ 
+15:01:50 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15156	     92	   2196	  17444	   4424	master_3.elf
+Finished building: default.size.stdout
+ 
+15:02:01 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-size  isi_slave.elf 
+   text	   data	    bss	    dec	    hex	filename
+  24056	    116	   2156	  26328	   66d8	isi_slave.elf
+Finished building: default.size.stdout
+ 
+15:02:13 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-size  isi_slave.elf 
+   text	   data	    bss	    dec	    hex	filename
+  24056	    116	   2156	  26328	   66d8	isi_slave.elf
+Finished building: default.size.stdout
+ 
+15:02:52 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15156	     92	   2196	  17444	   4424	master_3.elf
+Finished building: default.size.stdout
+ 
+15:06:33 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:159:25: warning: implicit declaration of function 'sprintf' [-Wimplicit-function-declaration]
+  159 |               int len = sprintf(msg, "Slave Okunan -> T1:%.2f T2:%.2f T3:%.2f\r\n", T1, T2, T3);
+      |                         ^~~~~~~
+../Core/Src/main.c:21:1: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+   20 | #include "main.h"
+  +++ |+#include <stdio.h>
+   21 | 
+../Core/Src/main.c:159:25: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  159 |               int len = sprintf(msg, "Slave Okunan -> T1:%.2f T2:%.2f T3:%.2f\r\n", T1, T2, T3);
+      |                         ^~~~~~~
+../Core/Src/main.c:159:25: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+arm-none-eabi-gcc -o "isi_slave.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\pc\STM32CubeIDE\workspace_1.16.1\isi_slave\STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="isi_slave.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: isi_slave.elf
+ 
+arm-none-eabi-size  isi_slave.elf 
+arm-none-eabi-objdump -h -S isi_slave.elf  > "isi_slave.list"
+   text	   data	    bss	    dec	    hex	filename
+  24056	    116	   2156	  26328	   66d8	isi_slave.elf
+Finished building: default.size.stdout
+ 
+Finished building: isi_slave.list
+ 
+15:06:34 **** Incremental Build of configuration Debug for project led_yakma ****
+make -j16 all 
+arm-none-eabi-size  led_yakma.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5672	     12	   1572	   7256	   1c58	led_yakma.elf
+Finished building: default.size.stdout
+ 
+15:06:34 **** Incremental Build of configuration Debug for project master ****
+make -j16 all 
+arm-none-eabi-size  master.elf 
+   text	   data	    bss	    dec	    hex	filename
+  21548	     92	   2172	  23812	   5d04	master.elf
+Finished building: default.size.stdout
+ 
+15:06:35 **** Incremental Build of configuration Debug for project master_2 ****
+make -j16 all 
+arm-none-eabi-size  master_2.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15132	     92	   2172	  17396	   43f4	master_2.elf
+Finished building: default.size.stdout
+ 
+15:06:35 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:125:11: warning: implicit declaration of function 'memset' [-Wimplicit-function-declaration]
+  125 |           memset((uint8_t*)&incoming_data, 0, sizeof(I2C_Data_Packet)); // çöp veriiy siliyomus
+      |           ^~~~~~
+../Core/Src/main.c:21:1: note: include '<string.h>' or provide a declaration of 'memset'
+   20 | #include "main.h"
+  +++ |+#include <string.h>
+   21 | 
+../Core/Src/main.c:125:11: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  125 |           memset((uint8_t*)&incoming_data, 0, sizeof(I2C_Data_Packet)); // çöp veriiy siliyomus
+      |           ^~~~~~
+../Core/Src/main.c:125:11: note: include '<string.h>' or provide a declaration of 'memset'
+../Core/Src/main.c:132:19: warning: implicit declaration of function 'sprintf' [-Wimplicit-function-declaration]
+  132 |                   sprintf(uart_buf, "MASTER ALINDI -> S1:%.2f C | S2:%.2f C | S3:%.2f C\r\n",
+      |                   ^~~~~~~
+../Core/Src/main.c:21:1: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+   20 | #include "main.h"
+  +++ |+#include <stdio.h>
+   21 | 
+../Core/Src/main.c:132:19: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  132 |                   sprintf(uart_buf, "MASTER ALINDI -> S1:%.2f C | S2:%.2f C | S3:%.2f C\r\n",
+      |                   ^~~~~~~
+../Core/Src/main.c:132:19: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+../Core/Src/main.c:137:19: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  137 |                   sprintf(uart_buf, "Hat Mesgul! Kabloları kontrol et.\r\n");
+      |                   ^~~~~~~
+../Core/Src/main.c:137:19: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+../Core/Src/main.c:141:19: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  141 |                   sprintf(uart_buf, "I2C Hatasi! Kod: %d\r\n", i2c_status);
+      |                   ^~~~~~~
+../Core/Src/main.c:141:19: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+../Core/Src/main.c:144:62: warning: implicit declaration of function 'strlen' [-Wimplicit-function-declaration]
+  144 |               HAL_UART_Transmit(&huart2, (uint8_t*)uart_buf, strlen(uart_buf), 100);
+      |                                                              ^~~~~~
+../Core/Src/main.c:144:62: note: include '<string.h>' or provide a declaration of 'strlen'
+../Core/Src/main.c:144:62: warning: incompatible implicit declaration of built-in function 'strlen' [-Wbuiltin-declaration-mismatch]
+../Core/Src/main.c:144:62: note: include '<string.h>' or provide a declaration of 'strlen'
+arm-none-eabi-gcc -o "master_3.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\pc\STM32CubeIDE\workspace_1.16.1\master_3\STM32F411RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="master_3.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: master_3.elf
+ 
+arm-none-eabi-size  master_3.elf 
+arm-none-eabi-objdump -h -S master_3.elf  > "master_3.list"
+   text	   data	    bss	    dec	    hex	filename
+  15168	     92	   2196	  17456	   4430	master_3.elf
+Finished building: default.size.stdout
+ 
+Finished building: master_3.list
+ 
+15:06:49 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-size  isi_slave.elf 
+   text	   data	    bss	    dec	    hex	filename
+  24056	    116	   2156	  26328	   66d8	isi_slave.elf
+Finished building: default.size.stdout
+ 
+15:07:59 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15168	     92	   2196	  17456	   4430	master_3.elf
+Finished building: default.size.stdout
+ 
+15:08:09 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15168	     92	   2196	  17456	   4430	master_3.elf
+Finished building: default.size.stdout
+ 
+15:08:30 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15168	     92	   2196	  17456	   4430	master_3.elf
+Finished building: default.size.stdout
+ 
+15:10:56 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15168	     92	   2196	  17456	   4430	master_3.elf
+Finished building: default.size.stdout
+ 
+15:11:41 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-size  isi_slave.elf 
+   text	   data	    bss	    dec	    hex	filename
+  24056	    116	   2156	  26328	   66d8	isi_slave.elf
+Finished building: default.size.stdout
+ 
+15:12:32 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-size  isi_slave.elf 
+   text	   data	    bss	    dec	    hex	filename
+  24056	    116	   2156	  26328	   66d8	isi_slave.elf
+Finished building: default.size.stdout
+ 
+15:15:34 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-size  isi_slave.elf 
+   text	   data	    bss	    dec	    hex	filename
+  24056	    116	   2156	  26328	   66d8	isi_slave.elf
+Finished building: default.size.stdout
+ 
+15:15:34 **** Incremental Build of configuration Debug for project led_yakma ****
+make -j16 all 
+arm-none-eabi-size  led_yakma.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5672	     12	   1572	   7256	   1c58	led_yakma.elf
+Finished building: default.size.stdout
+ 
+15:15:35 **** Incremental Build of configuration Debug for project master ****
+make -j16 all 
+arm-none-eabi-size  master.elf 
+   text	   data	    bss	    dec	    hex	filename
+  21548	     92	   2172	  23812	   5d04	master.elf
+Finished building: default.size.stdout
+ 
+15:15:35 **** Incremental Build of configuration Debug for project master_2 ****
+make -j16 all 
+arm-none-eabi-size  master_2.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15132	     92	   2172	  17396	   43f4	master_2.elf
+Finished building: default.size.stdout
+ 
+15:15:35 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:125:11: warning: implicit declaration of function 'memset' [-Wimplicit-function-declaration]
+  125 |           memset((uint8_t*)&incoming_data, 0, sizeof(I2C_Data_Packet)); // çöp veriiy siliyomus
+      |           ^~~~~~
+../Core/Src/main.c:21:1: note: include '<string.h>' or provide a declaration of 'memset'
+   20 | #include "main.h"
+  +++ |+#include <string.h>
+   21 | 
+../Core/Src/main.c:125:11: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  125 |           memset((uint8_t*)&incoming_data, 0, sizeof(I2C_Data_Packet)); // çöp veriiy siliyomus
+      |           ^~~~~~
+../Core/Src/main.c:125:11: note: include '<string.h>' or provide a declaration of 'memset'
+../Core/Src/main.c:132:19: warning: implicit declaration of function 'sprintf' [-Wimplicit-function-declaration]
+  132 |                   sprintf(uart_buf, "MASTER ALINDI -> S1:%.2f C | S2:%.2f C | S3:%.2f C\r\n",
+      |                   ^~~~~~~
+../Core/Src/main.c:21:1: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+   20 | #include "main.h"
+  +++ |+#include <stdio.h>
+   21 | 
+../Core/Src/main.c:132:19: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  132 |                   sprintf(uart_buf, "MASTER ALINDI -> S1:%.2f C | S2:%.2f C | S3:%.2f C\r\n",
+      |                   ^~~~~~~
+../Core/Src/main.c:132:19: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+../Core/Src/main.c:137:19: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  137 |                   sprintf(uart_buf, "Hat Mesgul! Kabloları kontrol et.\r\n");
+      |                   ^~~~~~~
+../Core/Src/main.c:137:19: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+../Core/Src/main.c:141:19: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  141 |                   sprintf(uart_buf, "I2C Hatasi! Kod: %d\r\n", i2c_status);
+      |                   ^~~~~~~
+../Core/Src/main.c:141:19: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+../Core/Src/main.c:144:62: warning: implicit declaration of function 'strlen' [-Wimplicit-function-declaration]
+  144 |               HAL_UART_Transmit(&huart2, (uint8_t*)uart_buf, strlen(uart_buf), 100);
+      |                                                              ^~~~~~
+../Core/Src/main.c:144:62: note: include '<string.h>' or provide a declaration of 'strlen'
+../Core/Src/main.c:144:62: warning: incompatible implicit declaration of built-in function 'strlen' [-Wbuiltin-declaration-mismatch]
+../Core/Src/main.c:144:62: note: include '<string.h>' or provide a declaration of 'strlen'
+arm-none-eabi-gcc -o "master_3.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\pc\STM32CubeIDE\workspace_1.16.1\master_3\STM32F411RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="master_3.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: master_3.elf
+ 
+arm-none-eabi-size  master_3.elf 
+arm-none-eabi-objdump -h -S master_3.elf  > "master_3.list"
+   text	   data	    bss	    dec	    hex	filename
+  15168	     92	   2196	  17456	   4430	master_3.elf
+Finished building: default.size.stdout
+ 
+Finished building: master_3.list
+ 
+15:15:37 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15168	     92	   2196	  17456	   4430	master_3.elf
+Finished building: default.size.stdout
+ 
+15:15:50 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15168	     92	   2196	  17456	   4430	master_3.elf
+Finished building: default.size.stdout
+ 
+15:22:59 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ramfunc.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ramfunc.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ramfunc.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ramfunc.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.o"
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/stm32f4xx_hal_msp.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/stm32f4xx_hal_msp.d" -MT"Core/Src/stm32f4xx_hal_msp.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/stm32f4xx_hal_msp.o"
+arm-none-eabi-gcc "../Core/Src/stm32f4xx_it.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/stm32f4xx_it.d" -MT"Core/Src/stm32f4xx_it.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/stm32f4xx_it.o"
+arm-none-eabi-gcc "../Core/Src/system_stm32f4xx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/system_stm32f4xx.d" -MT"Core/Src/system_stm32f4xx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/system_stm32f4xx.o"
+../Core/Src/main.c:48:1: error: unknown type name 'I2C_HandleTypeDef'; did you mean 'TIM_HandleTypeDef'?
+   48 | I2C_HandleTypeDef hi2c1;
+      | ^~~~~~~~~~~~~~~~~
+      | TIM_HandleTypeDef
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:151:15: warning: implicit declaration of function 'HAL_I2C_Slave_Transmit_IT'; did you mean 'HAL_UART_Transmit_IT'? [-Wimplicit-function-declaration]
+  151 |               HAL_I2C_Slave_Transmit_IT(&hi2c1, (uint8_t*)&sensor_payload, sizeof(sensor_payload));
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~
+      |               HAL_UART_Transmit_IT
+../Core/Src/main.c:155:25: warning: implicit declaration of function 'sprintf' [-Wimplicit-function-declaration]
+  155 |               int len = sprintf(msg, "Slave Okunan -> T1:%.2f T2:%.2f T3:%.2f\r\n", T1, T2, T3);
+      |                         ^~~~~~~
+../Core/Src/main.c:21:1: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+   20 | #include "main.h"
+  +++ |+#include <stdio.h>
+   21 | 
+../Core/Src/main.c:155:25: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  155 |               int len = sprintf(msg, "Slave Okunan -> T1:%.2f T2:%.2f T3:%.2f\r\n", T1, T2, T3);
+      |                         ^~~~~~~
+../Core/Src/main.c:155:25: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+make: *** Waiting for unfinished jobs....
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+15:23:01 **** Incremental Build of configuration Debug for project led_yakma ****
+make -j16 all 
+arm-none-eabi-size  led_yakma.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5672	     12	   1572	   7256	   1c58	led_yakma.elf
+Finished building: default.size.stdout
+ 
+15:23:01 **** Incremental Build of configuration Debug for project master ****
+make -j16 all 
+arm-none-eabi-size  master.elf 
+   text	   data	    bss	    dec	    hex	filename
+  21548	     92	   2172	  23812	   5d04	master.elf
+Finished building: default.size.stdout
+ 
+15:23:01 **** Incremental Build of configuration Debug for project master_2 ****
+make -j16 all 
+arm-none-eabi-size  master_2.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15132	     92	   2172	  17396	   43f4	master_2.elf
+Finished building: default.size.stdout
+ 
+15:23:01 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ramfunc.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ramfunc.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ramfunc.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ramfunc.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.o"
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/stm32f4xx_hal_msp.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/stm32f4xx_hal_msp.d" -MT"Core/Src/stm32f4xx_hal_msp.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/stm32f4xx_hal_msp.o"
+arm-none-eabi-gcc "../Core/Src/stm32f4xx_it.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/stm32f4xx_it.d" -MT"Core/Src/stm32f4xx_it.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/stm32f4xx_it.o"
+arm-none-eabi-gcc "../Core/Src/system_stm32f4xx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/system_stm32f4xx.d" -MT"Core/Src/system_stm32f4xx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/system_stm32f4xx.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:122:15: warning: implicit declaration of function 'memset' [-Wimplicit-function-declaration]
+  122 |               memset((uint8_t*)&incoming_data, 0, sizeof(I2C_Data_Packet));
+      |               ^~~~~~
+../Core/Src/main.c:21:1: note: include '<string.h>' or provide a declaration of 'memset'
+   20 | #include "main.h"
+  +++ |+#include <string.h>
+   21 | 
+../Core/Src/main.c:122:15: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  122 |               memset((uint8_t*)&incoming_data, 0, sizeof(I2C_Data_Packet));
+      |               ^~~~~~
+../Core/Src/main.c:122:15: note: include '<string.h>' or provide a declaration of 'memset'
+../Core/Src/main.c:125:28: warning: implicit declaration of function 'HAL_I2C_Master_Receive' [-Wimplicit-function-declaration]
+  125 |               i2c_status = HAL_I2C_Master_Receive(&hi2c1, 32, (uint8_t*)&incoming_data, sizeof(I2C_Data_Packet), 100);
+      |                            ^~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:125:52: error: 'hi2c1' undeclared (first use in this function)
+  125 |               i2c_status = HAL_I2C_Master_Receive(&hi2c1, 32, (uint8_t*)&incoming_data, sizeof(I2C_Data_Packet), 100);
+      |                                                    ^~~~~
+../Core/Src/main.c:125:52: note: each undeclared identifier is reported only once for each function it appears in
+../Core/Src/main.c:130:19: warning: implicit declaration of function 'sprintf' [-Wimplicit-function-declaration]
+  130 |                   sprintf(uart_buf, "MASTER: S1:%.2f | S2:%.2f | S3:%.2f\r\n",
+      |                   ^~~~~~~
+../Core/Src/main.c:21:1: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+   20 | #include "main.h"
+  +++ |+#include <stdio.h>
+   21 | 
+../Core/Src/main.c:130:19: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  130 |                   sprintf(uart_buf, "MASTER: S1:%.2f | S2:%.2f | S3:%.2f\r\n",
+      |                   ^~~~~~~
+../Core/Src/main.c:130:19: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+../Core/Src/main.c:136:19: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  136 |                   sprintf(uart_buf, "I2C Hatasi! Durum Kodu: %d\r\n", i2c_status);
+      |                   ^~~~~~~
+../Core/Src/main.c:136:19: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+../Core/Src/main.c:139:62: warning: implicit declaration of function 'strlen' [-Wimplicit-function-declaration]
+  139 |               HAL_UART_Transmit(&huart2, (uint8_t*)uart_buf, strlen(uart_buf), 100);
+      |                                                              ^~~~~~
+../Core/Src/main.c:139:62: note: include '<string.h>' or provide a declaration of 'strlen'
+../Core/Src/main.c:139:62: warning: incompatible implicit declaration of built-in function 'strlen' [-Wbuiltin-declaration-mismatch]
+../Core/Src/main.c:139:62: note: include '<string.h>' or provide a declaration of 'strlen'
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+make: *** Waiting for unfinished jobs....
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+15:23:29 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c:48:1: error: unknown type name 'I2C_HandleTypeDef'; did you mean 'TIM_HandleTypeDef'?
+   48 | I2C_HandleTypeDef hi2c1;
+      | ^~~~~~~~~~~~~~~~~
+      | TIM_HandleTypeDef
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:151:15: warning: implicit declaration of function 'HAL_I2C_Slave_Transmit_IT'; did you mean 'HAL_UART_Transmit_IT'? [-Wimplicit-function-declaration]
+  151 |               HAL_I2C_Slave_Transmit_IT(&hi2c1, (uint8_t*)&sensor_payload, sizeof(sensor_payload));
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~
+      |               HAL_UART_Transmit_IT
+../Core/Src/main.c:155:25: warning: implicit declaration of function 'sprintf' [-Wimplicit-function-declaration]
+  155 |               int len = sprintf(msg, "Slave Okunan -> T1:%.2f T2:%.2f T3:%.2f\r\n", T1, T2, T3);
+      |                         ^~~~~~~
+../Core/Src/main.c:21:1: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+   20 | #include "main.h"
+  +++ |+#include <stdio.h>
+   21 | 
+../Core/Src/main.c:155:25: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  155 |               int len = sprintf(msg, "Slave Okunan -> T1:%.2f T2:%.2f T3:%.2f\r\n", T1, T2, T3);
+      |                         ^~~~~~~
+../Core/Src/main.c:155:25: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+15:23:30 **** Incremental Build of configuration Debug for project led_yakma ****
+make -j16 all 
+arm-none-eabi-size  led_yakma.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5672	     12	   1572	   7256	   1c58	led_yakma.elf
+Finished building: default.size.stdout
+ 
+15:23:30 **** Incremental Build of configuration Debug for project master ****
+make -j16 all 
+arm-none-eabi-size  master.elf 
+   text	   data	    bss	    dec	    hex	filename
+  21548	     92	   2172	  23812	   5d04	master.elf
+Finished building: default.size.stdout
+ 
+15:23:30 **** Incremental Build of configuration Debug for project master_2 ****
+make -j16 all 
+arm-none-eabi-size  master_2.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15132	     92	   2172	  17396	   43f4	master_2.elf
+Finished building: default.size.stdout
+ 
+15:23:30 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:122:15: warning: implicit declaration of function 'memset' [-Wimplicit-function-declaration]
+  122 |               memset((uint8_t*)&incoming_data, 0, sizeof(I2C_Data_Packet));
+      |               ^~~~~~
+../Core/Src/main.c:21:1: note: include '<string.h>' or provide a declaration of 'memset'
+   20 | #include "main.h"
+  +++ |+#include <string.h>
+   21 | 
+../Core/Src/main.c:122:15: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  122 |               memset((uint8_t*)&incoming_data, 0, sizeof(I2C_Data_Packet));
+      |               ^~~~~~
+../Core/Src/main.c:122:15: note: include '<string.h>' or provide a declaration of 'memset'
+../Core/Src/main.c:125:28: warning: implicit declaration of function 'HAL_I2C_Master_Receive' [-Wimplicit-function-declaration]
+  125 |               i2c_status = HAL_I2C_Master_Receive(&hi2c1, 32, (uint8_t*)&incoming_data, sizeof(I2C_Data_Packet), 100);
+      |                            ^~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:125:52: error: 'hi2c1' undeclared (first use in this function)
+  125 |               i2c_status = HAL_I2C_Master_Receive(&hi2c1, 32, (uint8_t*)&incoming_data, sizeof(I2C_Data_Packet), 100);
+      |                                                    ^~~~~
+../Core/Src/main.c:125:52: note: each undeclared identifier is reported only once for each function it appears in
+../Core/Src/main.c:130:19: warning: implicit declaration of function 'sprintf' [-Wimplicit-function-declaration]
+  130 |                   sprintf(uart_buf, "MASTER: S1:%.2f | S2:%.2f | S3:%.2f\r\n",
+      |                   ^~~~~~~
+../Core/Src/main.c:21:1: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+   20 | #include "main.h"
+  +++ |+#include <stdio.h>
+   21 | 
+../Core/Src/main.c:130:19: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  130 |                   sprintf(uart_buf, "MASTER: S1:%.2f | S2:%.2f | S3:%.2f\r\n",
+      |                   ^~~~~~~
+../Core/Src/main.c:130:19: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+../Core/Src/main.c:136:19: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  136 |                   sprintf(uart_buf, "I2C Hatasi! Durum Kodu: %d\r\n", i2c_status);
+      |                   ^~~~~~~
+../Core/Src/main.c:136:19: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+../Core/Src/main.c:139:62: warning: implicit declaration of function 'strlen' [-Wimplicit-function-declaration]
+  139 |               HAL_UART_Transmit(&huart2, (uint8_t*)uart_buf, strlen(uart_buf), 100);
+      |                                                              ^~~~~~
+../Core/Src/main.c:139:62: note: include '<string.h>' or provide a declaration of 'strlen'
+../Core/Src/main.c:139:62: warning: incompatible implicit declaration of built-in function 'strlen' [-Wbuiltin-declaration-mismatch]
+../Core/Src/main.c:139:62: note: include '<string.h>' or provide a declaration of 'strlen'
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+15:23:56 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c:48:1: error: unknown type name 'I2C_HandleTypeDef'; did you mean 'TIM_HandleTypeDef'?
+   48 | I2C_HandleTypeDef hi2c1;
+      | ^~~~~~~~~~~~~~~~~
+      | TIM_HandleTypeDef
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:151:15: warning: implicit declaration of function 'HAL_I2C_Slave_Transmit_IT'; did you mean 'HAL_UART_Transmit_IT'? [-Wimplicit-function-declaration]
+  151 |               HAL_I2C_Slave_Transmit_IT(&hi2c1, (uint8_t*)&sensor_payload, sizeof(sensor_payload));
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~
+      |               HAL_UART_Transmit_IT
+../Core/Src/main.c:155:25: warning: implicit declaration of function 'sprintf' [-Wimplicit-function-declaration]
+  155 |               int len = sprintf(msg, "Slave Okunan -> T1:%.2f T2:%.2f T3:%.2f\r\n", T1, T2, T3);
+      |                         ^~~~~~~
+../Core/Src/main.c:21:1: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+   20 | #include "main.h"
+  +++ |+#include <stdio.h>
+   21 | 
+../Core/Src/main.c:155:25: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  155 |               int len = sprintf(msg, "Slave Okunan -> T1:%.2f T2:%.2f T3:%.2f\r\n", T1, T2, T3);
+      |                         ^~~~~~~
+../Core/Src/main.c:155:25: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+15:23:57 **** Incremental Build of configuration Debug for project led_yakma ****
+make -j16 all 
+arm-none-eabi-size  led_yakma.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5672	     12	   1572	   7256	   1c58	led_yakma.elf
+Finished building: default.size.stdout
+ 
+15:23:57 **** Incremental Build of configuration Debug for project master ****
+make -j16 all 
+arm-none-eabi-size  master.elf 
+   text	   data	    bss	    dec	    hex	filename
+  21548	     92	   2172	  23812	   5d04	master.elf
+Finished building: default.size.stdout
+ 
+15:23:57 **** Incremental Build of configuration Debug for project master_2 ****
+make -j16 all 
+arm-none-eabi-size  master_2.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15132	     92	   2172	  17396	   43f4	master_2.elf
+Finished building: default.size.stdout
+ 
+15:23:57 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:121:11: warning: implicit declaration of function 'memset' [-Wimplicit-function-declaration]
+  121 |           memset((uint8_t*)&incoming_data, 0, sizeof(I2C_Data_Packet)); // çöp veriiy siliyomus
+      |           ^~~~~~
+../Core/Src/main.c:21:1: note: include '<string.h>' or provide a declaration of 'memset'
+   20 | #include "main.h"
+  +++ |+#include <string.h>
+   21 | 
+../Core/Src/main.c:121:11: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  121 |           memset((uint8_t*)&incoming_data, 0, sizeof(I2C_Data_Packet)); // çöp veriiy siliyomus
+      |           ^~~~~~
+../Core/Src/main.c:121:11: note: include '<string.h>' or provide a declaration of 'memset'
+../Core/Src/main.c:123:28: warning: implicit declaration of function 'HAL_I2C_Master_Receive' [-Wimplicit-function-declaration]
+  123 |               i2c_status = HAL_I2C_Master_Receive(&hi2c1, 16<<1 , (uint8_t*)&incoming_data, sizeof(I2C_Data_Packet), 100);
+      |                            ^~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:123:52: error: 'hi2c1' undeclared (first use in this function)
+  123 |               i2c_status = HAL_I2C_Master_Receive(&hi2c1, 16<<1 , (uint8_t*)&incoming_data, sizeof(I2C_Data_Packet), 100);
+      |                                                    ^~~~~
+../Core/Src/main.c:123:52: note: each undeclared identifier is reported only once for each function it appears in
+../Core/Src/main.c:128:19: warning: implicit declaration of function 'sprintf' [-Wimplicit-function-declaration]
+  128 |                   sprintf(uart_buf, "MASTER ALINDI -> S1:%.2f C | S2:%.2f C | S3:%.2f C\r\n",
+      |                   ^~~~~~~
+../Core/Src/main.c:21:1: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+   20 | #include "main.h"
+  +++ |+#include <stdio.h>
+   21 | 
+../Core/Src/main.c:128:19: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  128 |                   sprintf(uart_buf, "MASTER ALINDI -> S1:%.2f C | S2:%.2f C | S3:%.2f C\r\n",
+      |                   ^~~~~~~
+../Core/Src/main.c:128:19: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+../Core/Src/main.c:133:19: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  133 |                   sprintf(uart_buf, "Hat Mesgul! Kabloları kontrol et.\r\n");
+      |                   ^~~~~~~
+../Core/Src/main.c:133:19: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+../Core/Src/main.c:137:19: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  137 |                   sprintf(uart_buf, "I2C Hatasi! Kod: %d\r\n", i2c_status);
+      |                   ^~~~~~~
+../Core/Src/main.c:137:19: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+../Core/Src/main.c:140:62: warning: implicit declaration of function 'strlen' [-Wimplicit-function-declaration]
+  140 |               HAL_UART_Transmit(&huart2, (uint8_t*)uart_buf, strlen(uart_buf), 100);
+      |                                                              ^~~~~~
+../Core/Src/main.c:140:62: note: include '<string.h>' or provide a declaration of 'strlen'
+../Core/Src/main.c:140:62: warning: incompatible implicit declaration of built-in function 'strlen' [-Wbuiltin-declaration-mismatch]
+../Core/Src/main.c:140:62: note: include '<string.h>' or provide a declaration of 'strlen'
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+15:24:53 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c:48:1: error: unknown type name 'I2C_HandleTypeDef'; did you mean 'TIM_HandleTypeDef'?
+   48 | I2C_HandleTypeDef hi2c1;
+      | ^~~~~~~~~~~~~~~~~
+      | TIM_HandleTypeDef
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:151:15: warning: implicit declaration of function 'HAL_I2C_Slave_Transmit_IT'; did you mean 'HAL_UART_Transmit_IT'? [-Wimplicit-function-declaration]
+  151 |               HAL_I2C_Slave_Transmit_IT(&hi2c1, (uint8_t*)&sensor_payload, sizeof(sensor_payload));
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~
+      |               HAL_UART_Transmit_IT
+../Core/Src/main.c:155:25: warning: implicit declaration of function 'sprintf' [-Wimplicit-function-declaration]
+  155 |               int len = sprintf(msg, "Slave Okunan -> T1:%.2f T2:%.2f T3:%.2f\r\n", T1, T2, T3);
+      |                         ^~~~~~~
+../Core/Src/main.c:21:1: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+   20 | #include "main.h"
+  +++ |+#include <stdio.h>
+   21 | 
+../Core/Src/main.c:155:25: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  155 |               int len = sprintf(msg, "Slave Okunan -> T1:%.2f T2:%.2f T3:%.2f\r\n", T1, T2, T3);
+      |                         ^~~~~~~
+../Core/Src/main.c:155:25: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+15:24:54 **** Incremental Build of configuration Debug for project led_yakma ****
+make -j16 all 
+arm-none-eabi-size  led_yakma.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5672	     12	   1572	   7256	   1c58	led_yakma.elf
+Finished building: default.size.stdout
+ 
+15:24:54 **** Incremental Build of configuration Debug for project master ****
+make -j16 all 
+arm-none-eabi-size  master.elf 
+   text	   data	    bss	    dec	    hex	filename
+  21548	     92	   2172	  23812	   5d04	master.elf
+Finished building: default.size.stdout
+ 
+15:24:54 **** Incremental Build of configuration Debug for project master_2 ****
+make -j16 all 
+arm-none-eabi-size  master_2.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15132	     92	   2172	  17396	   43f4	master_2.elf
+Finished building: default.size.stdout
+ 
+15:24:54 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:121:11: warning: implicit declaration of function 'memset' [-Wimplicit-function-declaration]
+  121 |           memset((uint8_t*)&incoming_data, 0, sizeof(I2C_Data_Packet));
+      |           ^~~~~~
+../Core/Src/main.c:21:1: note: include '<string.h>' or provide a declaration of 'memset'
+   20 | #include "main.h"
+  +++ |+#include <string.h>
+   21 | 
+../Core/Src/main.c:121:11: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  121 |           memset((uint8_t*)&incoming_data, 0, sizeof(I2C_Data_Packet));
+      |           ^~~~~~
+../Core/Src/main.c:121:11: note: include '<string.h>' or provide a declaration of 'memset'
+../Core/Src/main.c:128:28: warning: implicit declaration of function 'HAL_I2C_Master_Receive' [-Wimplicit-function-declaration]
+  128 |               i2c_status = HAL_I2C_Master_Receive(&hi2c1, 32, (uint8_t*)&incoming_data, sizeof(I2C_Data_Packet), 100);
+      |                            ^~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:128:52: error: 'hi2c1' undeclared (first use in this function)
+  128 |               i2c_status = HAL_I2C_Master_Receive(&hi2c1, 32, (uint8_t*)&incoming_data, sizeof(I2C_Data_Packet), 100);
+      |                                                    ^~~~~
+../Core/Src/main.c:128:52: note: each undeclared identifier is reported only once for each function it appears in
+../Core/Src/main.c:134:19: warning: implicit declaration of function 'sprintf' [-Wimplicit-function-declaration]
+  134 |                   sprintf(uart_buf, ">>> MASTER: S1:%.2f | S2:%.2f | S3:%.2f\r\n",
+      |                   ^~~~~~~
+../Core/Src/main.c:21:1: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+   20 | #include "main.h"
+  +++ |+#include <stdio.h>
+   21 | 
+../Core/Src/main.c:134:19: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  134 |                   sprintf(uart_buf, ">>> MASTER: S1:%.2f | S2:%.2f | S3:%.2f\r\n",
+      |                   ^~~~~~~
+../Core/Src/main.c:134:19: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+../Core/Src/main.c:140:19: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  140 |                   sprintf(uart_buf, "Hata: Hat Mesgul (Kablolari/GND'yi kontrol et!)\r\n");
+      |                   ^~~~~~~
+../Core/Src/main.c:140:19: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+../Core/Src/main.c:145:19: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  145 |                   sprintf(uart_buf, "I2C Hatasi! Kod: %d (Slave Cevap Vermiyor)\r\n", i2c_status);
+      |                   ^~~~~~~
+../Core/Src/main.c:145:19: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+../Core/Src/main.c:149:62: warning: implicit declaration of function 'strlen' [-Wimplicit-function-declaration]
+  149 |               HAL_UART_Transmit(&huart2, (uint8_t*)uart_buf, strlen(uart_buf), 100);
+      |                                                              ^~~~~~
+../Core/Src/main.c:149:62: note: include '<string.h>' or provide a declaration of 'strlen'
+../Core/Src/main.c:149:62: warning: incompatible implicit declaration of built-in function 'strlen' [-Wbuiltin-declaration-mismatch]
+../Core/Src/main.c:149:62: note: include '<string.h>' or provide a declaration of 'strlen'
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+15:25:50 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c:48:1: error: unknown type name 'I2C_HandleTypeDef'; did you mean 'TIM_HandleTypeDef'?
+   48 | I2C_HandleTypeDef hi2c1;
+      | ^~~~~~~~~~~~~~~~~
+      | TIM_HandleTypeDef
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:151:15: warning: implicit declaration of function 'HAL_I2C_Slave_Transmit_IT'; did you mean 'HAL_UART_Transmit_IT'? [-Wimplicit-function-declaration]
+  151 |               HAL_I2C_Slave_Transmit_IT(&hi2c1, (uint8_t*)&sensor_payload, sizeof(sensor_payload));
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~
+      |               HAL_UART_Transmit_IT
+../Core/Src/main.c:155:25: warning: implicit declaration of function 'sprintf' [-Wimplicit-function-declaration]
+  155 |               int len = sprintf(msg, "Slave Okunan -> T1:%.2f T2:%.2f T3:%.2f\r\n", T1, T2, T3);
+      |                         ^~~~~~~
+../Core/Src/main.c:21:1: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+   20 | #include "main.h"
+  +++ |+#include <stdio.h>
+   21 | 
+../Core/Src/main.c:155:25: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  155 |               int len = sprintf(msg, "Slave Okunan -> T1:%.2f T2:%.2f T3:%.2f\r\n", T1, T2, T3);
+      |                         ^~~~~~~
+../Core/Src/main.c:155:25: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+15:25:50 **** Incremental Build of configuration Debug for project led_yakma ****
+make -j16 all 
+arm-none-eabi-size  led_yakma.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5672	     12	   1572	   7256	   1c58	led_yakma.elf
+Finished building: default.size.stdout
+ 
+15:25:50 **** Incremental Build of configuration Debug for project master ****
+make -j16 all 
+arm-none-eabi-size  master.elf 
+   text	   data	    bss	    dec	    hex	filename
+  21548	     92	   2172	  23812	   5d04	master.elf
+Finished building: default.size.stdout
+ 
+15:25:51 **** Incremental Build of configuration Debug for project master_2 ****
+make -j16 all 
+arm-none-eabi-size  master_2.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15132	     92	   2172	  17396	   43f4	master_2.elf
+Finished building: default.size.stdout
+ 
+15:25:51 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:129:28: warning: implicit declaration of function 'HAL_I2C_Master_Receive' [-Wimplicit-function-declaration]
+  129 |               i2c_status = HAL_I2C_Master_Receive(&hi2c1, 32, (uint8_t*)&incoming_data, sizeof(I2C_Data_Packet), 100);
+      |                            ^~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:129:52: error: 'hi2c1' undeclared (first use in this function)
+  129 |               i2c_status = HAL_I2C_Master_Receive(&hi2c1, 32, (uint8_t*)&incoming_data, sizeof(I2C_Data_Packet), 100);
+      |                                                    ^~~~~
+../Core/Src/main.c:129:52: note: each undeclared identifier is reported only once for each function it appears in
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+15:26:13 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c:48:1: error: unknown type name 'I2C_HandleTypeDef'; did you mean 'TIM_HandleTypeDef'?
+   48 | I2C_HandleTypeDef hi2c1;
+      | ^~~~~~~~~~~~~~~~~
+      | TIM_HandleTypeDef
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:151:15: warning: implicit declaration of function 'HAL_I2C_Slave_Transmit_IT'; did you mean 'HAL_UART_Transmit_IT'? [-Wimplicit-function-declaration]
+  151 |               HAL_I2C_Slave_Transmit_IT(&hi2c1, (uint8_t*)&sensor_payload, sizeof(sensor_payload));
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~
+      |               HAL_UART_Transmit_IT
+../Core/Src/main.c:155:25: warning: implicit declaration of function 'sprintf' [-Wimplicit-function-declaration]
+  155 |               int len = sprintf(msg, "Slave Okunan -> T1:%.2f T2:%.2f T3:%.2f\r\n", T1, T2, T3);
+      |                         ^~~~~~~
+../Core/Src/main.c:21:1: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+   20 | #include "main.h"
+  +++ |+#include <stdio.h>
+   21 | 
+../Core/Src/main.c:155:25: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  155 |               int len = sprintf(msg, "Slave Okunan -> T1:%.2f T2:%.2f T3:%.2f\r\n", T1, T2, T3);
+      |                         ^~~~~~~
+../Core/Src/main.c:155:25: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+15:26:13 **** Incremental Build of configuration Debug for project led_yakma ****
+make -j16 all 
+arm-none-eabi-size  led_yakma.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5672	     12	   1572	   7256	   1c58	led_yakma.elf
+Finished building: default.size.stdout
+ 
+15:26:14 **** Incremental Build of configuration Debug for project master ****
+make -j16 all 
+arm-none-eabi-size  master.elf 
+   text	   data	    bss	    dec	    hex	filename
+  21548	     92	   2172	  23812	   5d04	master.elf
+Finished building: default.size.stdout
+ 
+15:26:14 **** Incremental Build of configuration Debug for project master_2 ****
+make -j16 all 
+arm-none-eabi-size  master_2.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15132	     92	   2172	  17396	   43f4	master_2.elf
+Finished building: default.size.stdout
+ 
+15:26:14 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c:47:1: error: unknown type name 'I2C_HandleTypeDef'; did you mean 'DMA_HandleTypeDef'?
+   47 | I2C_HandleTypeDef hi2c1;  // Bu satırın burada olduğundan emin ol
+      | ^~~~~~~~~~~~~~~~~
+      | DMA_HandleTypeDef
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:132:28: warning: implicit declaration of function 'HAL_I2C_Master_Receive' [-Wimplicit-function-declaration]
+  132 |               i2c_status = HAL_I2C_Master_Receive(&hi2c1, 32, (uint8_t*)&incoming_data, sizeof(I2C_Data_Packet), 100);
+      |                            ^~~~~~~~~~~~~~~~~~~~~~
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+15:26:30 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c:48:1: error: unknown type name 'I2C_HandleTypeDef'; did you mean 'TIM_HandleTypeDef'?
+   48 | I2C_HandleTypeDef hi2c1;
+      | ^~~~~~~~~~~~~~~~~
+      | TIM_HandleTypeDef
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:151:15: warning: implicit declaration of function 'HAL_I2C_Slave_Transmit_IT'; did you mean 'HAL_UART_Transmit_IT'? [-Wimplicit-function-declaration]
+  151 |               HAL_I2C_Slave_Transmit_IT(&hi2c1, (uint8_t*)&sensor_payload, sizeof(sensor_payload));
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~
+      |               HAL_UART_Transmit_IT
+../Core/Src/main.c:155:25: warning: implicit declaration of function 'sprintf' [-Wimplicit-function-declaration]
+  155 |               int len = sprintf(msg, "Slave Okunan -> T1:%.2f T2:%.2f T3:%.2f\r\n", T1, T2, T3);
+      |                         ^~~~~~~
+../Core/Src/main.c:21:1: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+   20 | #include "main.h"
+  +++ |+#include <stdio.h>
+   21 | 
+../Core/Src/main.c:155:25: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  155 |               int len = sprintf(msg, "Slave Okunan -> T1:%.2f T2:%.2f T3:%.2f\r\n", T1, T2, T3);
+      |                         ^~~~~~~
+../Core/Src/main.c:155:25: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+15:26:30 **** Incremental Build of configuration Debug for project led_yakma ****
+make -j16 all 
+arm-none-eabi-size  led_yakma.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5672	     12	   1572	   7256	   1c58	led_yakma.elf
+Finished building: default.size.stdout
+ 
+15:26:30 **** Incremental Build of configuration Debug for project master ****
+make -j16 all 
+arm-none-eabi-size  master.elf 
+   text	   data	    bss	    dec	    hex	filename
+  21548	     92	   2172	  23812	   5d04	master.elf
+Finished building: default.size.stdout
+ 
+15:26:31 **** Incremental Build of configuration Debug for project master_2 ****
+make -j16 all 
+arm-none-eabi-size  master_2.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15132	     92	   2172	  17396	   43f4	master_2.elf
+Finished building: default.size.stdout
+ 
+15:26:31 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:129:28: warning: implicit declaration of function 'HAL_I2C_Master_Receive' [-Wimplicit-function-declaration]
+  129 |               i2c_status = HAL_I2C_Master_Receive(&hi2c1, 32, (uint8_t*)&incoming_data, sizeof(I2C_Data_Packet), 100);
+      |                            ^~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:129:52: error: 'hi2c1' undeclared (first use in this function)
+  129 |               i2c_status = HAL_I2C_Master_Receive(&hi2c1, 32, (uint8_t*)&incoming_data, sizeof(I2C_Data_Packet), 100);
+      |                                                    ^~~~~
+../Core/Src/main.c:129:52: note: each undeclared identifier is reported only once for each function it appears in
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+15:27:50 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c:48:1: error: unknown type name 'I2C_HandleTypeDef'; did you mean 'TIM_HandleTypeDef'?
+   48 | I2C_HandleTypeDef hi2c1;
+      | ^~~~~~~~~~~~~~~~~
+      | TIM_HandleTypeDef
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:151:15: warning: implicit declaration of function 'HAL_I2C_Slave_Transmit_IT'; did you mean 'HAL_UART_Transmit_IT'? [-Wimplicit-function-declaration]
+  151 |               HAL_I2C_Slave_Transmit_IT(&hi2c1, (uint8_t*)&sensor_payload, sizeof(sensor_payload));
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~
+      |               HAL_UART_Transmit_IT
+../Core/Src/main.c:155:25: warning: implicit declaration of function 'sprintf' [-Wimplicit-function-declaration]
+  155 |               int len = sprintf(msg, "Slave Okunan -> T1:%.2f T2:%.2f T3:%.2f\r\n", T1, T2, T3);
+      |                         ^~~~~~~
+../Core/Src/main.c:21:1: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+   20 | #include "main.h"
+  +++ |+#include <stdio.h>
+   21 | 
+../Core/Src/main.c:155:25: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  155 |               int len = sprintf(msg, "Slave Okunan -> T1:%.2f T2:%.2f T3:%.2f\r\n", T1, T2, T3);
+      |                         ^~~~~~~
+../Core/Src/main.c:155:25: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+15:27:50 **** Incremental Build of configuration Debug for project led_yakma ****
+make -j16 all 
+arm-none-eabi-size  led_yakma.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5672	     12	   1572	   7256	   1c58	led_yakma.elf
+Finished building: default.size.stdout
+ 
+15:27:51 **** Incremental Build of configuration Debug for project master ****
+make -j16 all 
+arm-none-eabi-size  master.elf 
+   text	   data	    bss	    dec	    hex	filename
+  21548	     92	   2172	  23812	   5d04	master.elf
+Finished building: default.size.stdout
+ 
+15:27:51 **** Incremental Build of configuration Debug for project master_2 ****
+make -j16 all 
+arm-none-eabi-size  master_2.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15132	     92	   2172	  17396	   43f4	master_2.elf
+Finished building: default.size.stdout
+ 
+15:27:51 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c:44:1: error: unknown type name 'I2C_HandleTypeDef'; did you mean 'DMA_HandleTypeDef'?
+   44 | I2C_HandleTypeDef hi2c1;
+      | ^~~~~~~~~~~~~~~~~
+      | DMA_HandleTypeDef
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:129:28: warning: implicit declaration of function 'HAL_I2C_Master_Receive' [-Wimplicit-function-declaration]
+  129 |               i2c_status = HAL_I2C_Master_Receive(&hi2c1, 32, (uint8_t*)&incoming_data, sizeof(I2C_Data_Packet), 100);
+      |                            ^~~~~~~~~~~~~~~~~~~~~~
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+15:30:05 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c:48:1: error: unknown type name 'I2C_HandleTypeDef'; did you mean 'TIM_HandleTypeDef'?
+   48 | I2C_HandleTypeDef hi2c1;
+      | ^~~~~~~~~~~~~~~~~
+      | TIM_HandleTypeDef
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:151:15: warning: implicit declaration of function 'HAL_I2C_Slave_Transmit_IT'; did you mean 'HAL_UART_Transmit_IT'? [-Wimplicit-function-declaration]
+  151 |               HAL_I2C_Slave_Transmit_IT(&hi2c1, (uint8_t*)&sensor_payload, sizeof(sensor_payload));
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~
+      |               HAL_UART_Transmit_IT
+../Core/Src/main.c:155:25: warning: implicit declaration of function 'sprintf' [-Wimplicit-function-declaration]
+  155 |               int len = sprintf(msg, "Slave Okunan -> T1:%.2f T2:%.2f T3:%.2f\r\n", T1, T2, T3);
+      |                         ^~~~~~~
+../Core/Src/main.c:21:1: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+   20 | #include "main.h"
+  +++ |+#include <stdio.h>
+   21 | 
+../Core/Src/main.c:155:25: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  155 |               int len = sprintf(msg, "Slave Okunan -> T1:%.2f T2:%.2f T3:%.2f\r\n", T1, T2, T3);
+      |                         ^~~~~~~
+../Core/Src/main.c:155:25: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+15:30:05 **** Incremental Build of configuration Debug for project led_yakma ****
+make -j16 all 
+arm-none-eabi-size  led_yakma.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5672	     12	   1572	   7256	   1c58	led_yakma.elf
+Finished building: default.size.stdout
+ 
+15:30:06 **** Incremental Build of configuration Debug for project master ****
+make -j16 all 
+arm-none-eabi-size  master.elf 
+   text	   data	    bss	    dec	    hex	filename
+  21548	     92	   2172	  23812	   5d04	master.elf
+Finished building: default.size.stdout
+ 
+15:30:06 **** Incremental Build of configuration Debug for project master_2 ****
+make -j16 all 
+arm-none-eabi-size  master_2.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15132	     92	   2172	  17396	   43f4	master_2.elf
+Finished building: default.size.stdout
+ 
+15:30:06 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ramfunc.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ramfunc.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ramfunc.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ramfunc.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.o"
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/stm32f4xx_hal_msp.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/stm32f4xx_hal_msp.d" -MT"Core/Src/stm32f4xx_hal_msp.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/stm32f4xx_hal_msp.o"
+arm-none-eabi-gcc "../Core/Src/stm32f4xx_it.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/stm32f4xx_it.d" -MT"Core/Src/stm32f4xx_it.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/stm32f4xx_it.o"
+arm-none-eabi-gcc "../Core/Src/system_stm32f4xx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/system_stm32f4xx.d" -MT"Core/Src/system_stm32f4xx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/system_stm32f4xx.o"
+arm-none-eabi-gcc -o "master_3.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\pc\STM32CubeIDE\workspace_1.16.1\master_3\STM32F411RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="master_3.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: master_3.elf
+ 
+arm-none-eabi-size  master_3.elf 
+arm-none-eabi-objdump -h -S master_3.elf  > "master_3.list"
+   text	   data	    bss	    dec	    hex	filename
+  15192	     92	   2196	  17480	   4448	master_3.elf
+Finished building: default.size.stdout
+ 
+Finished building: master_3.list
+ 
+15:31:25 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ramfunc.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ramfunc.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ramfunc.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ramfunc.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.o"
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/stm32f4xx_hal_msp.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/stm32f4xx_hal_msp.d" -MT"Core/Src/stm32f4xx_hal_msp.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/stm32f4xx_hal_msp.o"
+arm-none-eabi-gcc "../Core/Src/stm32f4xx_it.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/stm32f4xx_it.d" -MT"Core/Src/stm32f4xx_it.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/stm32f4xx_it.o"
+arm-none-eabi-gcc "../Core/Src/system_stm32f4xx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/system_stm32f4xx.d" -MT"Core/Src/system_stm32f4xx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/system_stm32f4xx.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:159:25: warning: implicit declaration of function 'sprintf' [-Wimplicit-function-declaration]
+  159 |               int len = sprintf(msg, "Slave Okunan -> T1:%.2f T2:%.2f T3:%.2f\r\n", T1, T2, T3);
+      |                         ^~~~~~~
+../Core/Src/main.c:21:1: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+   20 | #include "main.h"
+  +++ |+#include <stdio.h>
+   21 | 
+../Core/Src/main.c:159:25: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  159 |               int len = sprintf(msg, "Slave Okunan -> T1:%.2f T2:%.2f T3:%.2f\r\n", T1, T2, T3);
+      |                         ^~~~~~~
+../Core/Src/main.c:159:25: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+arm-none-eabi-gcc -o "isi_slave.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\pc\STM32CubeIDE\workspace_1.16.1\isi_slave\STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="isi_slave.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: isi_slave.elf
+ 
+arm-none-eabi-size  isi_slave.elf 
+arm-none-eabi-objdump -h -S isi_slave.elf  > "isi_slave.list"
+   text	   data	    bss	    dec	    hex	filename
+  17936	    116	   2156	  20208	   4ef0	isi_slave.elf
+Finished building: default.size.stdout
+ 
+Finished building: isi_slave.list
+ 
+15:31:27 **** Incremental Build of configuration Debug for project led_yakma ****
+make -j16 all 
+arm-none-eabi-size  led_yakma.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5672	     12	   1572	   7256	   1c58	led_yakma.elf
+Finished building: default.size.stdout
+ 
+15:31:27 **** Incremental Build of configuration Debug for project master ****
+make -j16 all 
+arm-none-eabi-size  master.elf 
+   text	   data	    bss	    dec	    hex	filename
+  21548	     92	   2172	  23812	   5d04	master.elf
+Finished building: default.size.stdout
+ 
+15:31:27 **** Incremental Build of configuration Debug for project master_2 ****
+make -j16 all 
+arm-none-eabi-size  master_2.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15132	     92	   2172	  17396	   43f4	master_2.elf
+Finished building: default.size.stdout
+ 
+15:31:27 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15192	     92	   2196	  17480	   4448	master_3.elf
+Finished building: default.size.stdout
+ 
+15:31:30 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-size  isi_slave.elf 
+   text	   data	    bss	    dec	    hex	filename
+  17936	    116	   2156	  20208	   4ef0	isi_slave.elf
+Finished building: default.size.stdout
+ 
+15:31:30 **** Incremental Build of configuration Debug for project led_yakma ****
+make -j16 all 
+arm-none-eabi-size  led_yakma.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5672	     12	   1572	   7256	   1c58	led_yakma.elf
+Finished building: default.size.stdout
+ 
+15:31:31 **** Incremental Build of configuration Debug for project master ****
+make -j16 all 
+arm-none-eabi-size  master.elf 
+   text	   data	    bss	    dec	    hex	filename
+  21548	     92	   2172	  23812	   5d04	master.elf
+Finished building: default.size.stdout
+ 
+15:31:31 **** Incremental Build of configuration Debug for project master_2 ****
+make -j16 all 
+arm-none-eabi-size  master_2.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15132	     92	   2172	  17396	   43f4	master_2.elf
+Finished building: default.size.stdout
+ 
+15:31:31 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15192	     92	   2196	  17480	   4448	master_3.elf
+Finished building: default.size.stdout
+ 
+15:31:48 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-size  isi_slave.elf 
+   text	   data	    bss	    dec	    hex	filename
+  17936	    116	   2156	  20208	   4ef0	isi_slave.elf
+Finished building: default.size.stdout
+ 
+15:32:00 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-size  isi_slave.elf 
+   text	   data	    bss	    dec	    hex	filename
+  17936	    116	   2156	  20208	   4ef0	isi_slave.elf
+Finished building: default.size.stdout
+ 
+15:32:23 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15192	     92	   2196	  17480	   4448	master_3.elf
+Finished building: default.size.stdout
+ 
+15:32:34 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15192	     92	   2196	  17480	   4448	master_3.elf
+Finished building: default.size.stdout
+ 
+15:34:39 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-size  isi_slave.elf 
+   text	   data	    bss	    dec	    hex	filename
+  17936	    116	   2156	  20208	   4ef0	isi_slave.elf
+Finished building: default.size.stdout
+ 
+15:34:39 **** Incremental Build of configuration Debug for project led_yakma ****
+make -j16 all 
+arm-none-eabi-size  led_yakma.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5672	     12	   1572	   7256	   1c58	led_yakma.elf
+Finished building: default.size.stdout
+ 
+15:34:39 **** Incremental Build of configuration Debug for project master ****
+make -j16 all 
+arm-none-eabi-size  master.elf 
+   text	   data	    bss	    dec	    hex	filename
+  21548	     92	   2172	  23812	   5d04	master.elf
+Finished building: default.size.stdout
+ 
+15:34:39 **** Incremental Build of configuration Debug for project master_2 ****
+make -j16 all 
+arm-none-eabi-size  master_2.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15132	     92	   2172	  17396	   43f4	master_2.elf
+Finished building: default.size.stdout
+ 
+15:34:40 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "master_3.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\pc\STM32CubeIDE\workspace_1.16.1\master_3\STM32F411RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="master_3.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: master_3.elf
+ 
+arm-none-eabi-size  master_3.elf 
+arm-none-eabi-objdump -h -S master_3.elf  > "master_3.list"
+   text	   data	    bss	    dec	    hex	filename
+  15228	     92	   2196	  17516	   446c	master_3.elf
+Finished building: default.size.stdout
+ 
+Finished building: master_3.list
+ 
+15:34:43 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15228	     92	   2196	  17516	   446c	master_3.elf
+Finished building: default.size.stdout
+ 
+15:34:59 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15228	     92	   2196	  17516	   446c	master_3.elf
+Finished building: default.size.stdout
+ 
+15:40:06 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15228	     92	   2196	  17516	   446c	master_3.elf
+Finished building: default.size.stdout
+ 
+15:42:55 **** Incremental Build of configuration Debug for project isi_slave ****
+make -j16 all 
+arm-none-eabi-size  isi_slave.elf 
+   text	   data	    bss	    dec	    hex	filename
+  17936	    116	   2156	  20208	   4ef0	isi_slave.elf
+Finished building: default.size.stdout
+ 
+15:42:55 **** Incremental Build of configuration Debug for project led_yakma ****
+make -j16 all 
+arm-none-eabi-size  led_yakma.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5672	     12	   1572	   7256	   1c58	led_yakma.elf
+Finished building: default.size.stdout
+ 
+15:42:56 **** Incremental Build of configuration Debug for project master ****
+make -j16 all 
+arm-none-eabi-size  master.elf 
+   text	   data	    bss	    dec	    hex	filename
+  21548	     92	   2172	  23812	   5d04	master.elf
+Finished building: default.size.stdout
+ 
+15:42:56 **** Incremental Build of configuration Debug for project master_2 ****
+make -j16 all 
+arm-none-eabi-size  master_2.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15132	     92	   2172	  17396	   43f4	master_2.elf
+Finished building: default.size.stdout
+ 
+15:42:56 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "master_3.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\pc\STM32CubeIDE\workspace_1.16.1\master_3\STM32F411RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="master_3.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: master_3.elf
+ 
+arm-none-eabi-size  master_3.elf 
+arm-none-eabi-objdump -h -S master_3.elf  > "master_3.list"
+   text	   data	    bss	    dec	    hex	filename
+  15268	     92	   2196	  17556	   4494	master_3.elf
+Finished building: default.size.stdout
+ 
+Finished building: master_3.list
+ 
+15:43:03 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15268	     92	   2196	  17556	   4494	master_3.elf
+Finished building: default.size.stdout
+ 
+15:43:18 **** Incremental Build of configuration Debug for project master_3 ****
+make -j16 all 
+arm-none-eabi-size  master_3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15268	     92	   2196	  17556	   4494	master_3.elf
+Finished building: default.size.stdout
+ 
